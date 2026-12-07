@@ -83,12 +83,12 @@ function extractPageData() {
    */
   function extractSheetsFriendlyTechNames(techNamesNodeList) {
     let techNames = new Array();
-    const techNamesMap = {
-      'Bladmir Paniagua': 'Blad',
-      'Chris Bautista': 'Chris',
-      'Jonatan Bautista': 'Jon',
-      'Mo Tau': 'Mo'
-    };
+    const techNamesMap = new Map([
+      ['Bladmir Paniagua', 'Blad'],
+      ['Chris Bautista', 'Chris'],
+      ['Jonatan Bautista', 'Jon'],
+      ['Mo Tau', 'Mo']
+    ]);
 
     techNamesNodeList.forEach((node) => {
       let name = node.innerText.trim();
@@ -123,7 +123,6 @@ function extractPageData() {
       let mostRecentAppointmentCard = appointmentCardsList[mostRecentCardIndex];
       let mostRecentAppointmentDate = getDate(mostRecentAppointmentCard);
       if (mostRecentAppointmentDate <= today) {
-        console.log('Most recent appointment was on ' +  mostRecentAppointmentDate);
         return mostRecentAppointmentCard;
       }
       mostRecentCardIndex--;
