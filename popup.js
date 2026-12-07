@@ -102,6 +102,32 @@ function extractPageData() {
     return new Date(rawDate).toLocaleDateString();
   }
 
+
+  /**
+   * Returns the most recent appointment from a list of all a Job's appointments.
+   * @param {NodeList} appointmentCardsList - Full list of appointmentCards for this job
+   * @returns {Node} Appointment where date <= today
+   */
+  function getMostRecentAppointmentCard(appointmentCardsList) {
+    let mostRecentCardIndex = appointmentCardsList.length - 1;
+    let today = new Date().toLocaleDateString();
+
+    while(mostRecentCardIndex >= 0) {
+      let mostRecentAppointmentCard = appointmentCardsList[mostRecentCardIndex];
+      let mostRecentAppointmentDate = getDate(mostRecentAppointmentCard);
+      if (mostRecentAppointmentDate <= today) {
+        console.log('Most recent appointment was on ' +  mostRecentAppointmentDate);
+        return mostRecentAppointmentCard;
+      }
+      mostRecentCardIndex--;
+    }
+    
+    // If we get here something has gone wrong. Return most recent card as a failsafe.
+    let mostRecentAppointmentCard = appointmentCards[appointmentCards.length - 1];
+    return mostRecentAppointmentCard;
+  }
+
+
   const pageText = document.body.innerText;
 
   const invoiceHeaderMatch = pageText.match(/Invoice\s*#\s*(\d{8})/i);
@@ -109,10 +135,9 @@ function extractPageData() {
   const jobNumber = invoiceHeaderMatch ? invoiceHeaderMatch[1] : (generalJobMatch ? generalJobMatch[1] : 'Not found');
 
   let appointmentCards = document.querySelectorAll('.appointment-card-wrapper__AaTkK');
-  let mostRecentAppointmentCard = appointmentCards[appointmentCards.length - 1];
+  const mostRecentAppointmentCard = getMostRecentAppointmentCard(appointmentCards);
   
   const date = getDate(mostRecentAppointmentCard);
-  // if date is in future from today get next most recent appointment card
 
   let jobCustomer = 'Not found';
 
