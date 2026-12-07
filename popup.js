@@ -76,16 +76,19 @@ async function loadJobData() {
 
 // Extracts data from go.servicetitan.com/#/Job/Index/* pages
 function extractPageData() {
-  
-  // Converts formal tech names used in ServiceTitan to format that can be pasted 
-  // in Sheets.
+  /**
+   * Converts formal tech names used in ServiceTitan to format that can be pasted into Sheets.
+   * @param {NodeList} techNamesNodeList - Unformatted names scraped from ServiceTitan.
+   * @returns {String} Single string of all the names in the entry, comma separated.
+   */
   function extractSheetsFriendlyTechNames(techNamesNodeList) {
     let techNames = new Array();
-    const techNamesMap = new Map();
-    techNamesMap.set('Bladmir Paniagua', 'Blad');
-    techNamesMap.set('Chris Bautista', 'Chris');
-    techNamesMap.set('Jonatan Bautista', 'Jon');
-    techNamesMap.set('Mo Tau', 'Mo');
+    const techNamesMap = {
+      'Bladmir Paniagua': 'Blad',
+      'Chris Bautista': 'Chris',
+      'Jonatan Bautista': 'Jon',
+      'Mo Tau': 'Mo'
+    };
 
     techNamesNodeList.forEach((node) => {
       let name = node.innerText.trim();
@@ -96,7 +99,11 @@ function extractPageData() {
     return techNames.toString();
   }
 
-  // Gets the appointment date of a given appointmentCard
+  /**
+   * Returns the date of any appointment card given.
+   * @param {Node} appointmentCard - Any appointment card element.
+   * @returns {Date} Date of supplied appointmentCard in format MM/DD/YYYY.
+   */
   function getDate(appointmentCard) {
     let rawDate = appointmentCard.querySelector('.BodyText.nowrap__C_0Fh.BodyText--small').innerText;
     return new Date(rawDate).toLocaleDateString();
