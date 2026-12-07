@@ -104,10 +104,9 @@ function extractPageData() {
 
   let appointmentCards = document.querySelectorAll('.appointment-card-wrapper__AaTkK');
   let mostRecentAppointmentCard = appointmentCards[appointmentCards.length - 1];
-  console.log(mostRecentAppointmentCard);
   
-
-  const date = new Date().toLocaleDateString();
+  let rawDate = mostRecentAppointmentCard.querySelector('.BodyText.nowrap__C_0Fh.BodyText--small').innerText;
+  const date = new Date(rawDate).toLocaleDateString();
 
   let jobCustomer = 'Not found';
 
