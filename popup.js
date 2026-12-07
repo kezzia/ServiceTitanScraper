@@ -82,7 +82,7 @@ function extractPageData() {
   function extractSheetsFriendlyTechNames(techNamesNodeList) {
     let techNames = new Array();
     const techNamesMap = new Map();
-    techNamesMap.set('Bladimir Paniagua', 'Blad');
+    techNamesMap.set('Bladmir Paniagua', 'Blad');
     techNamesMap.set('Chris Bautista', 'Chris');
     techNamesMap.set('Jonatan Bautista', 'Jon');
     techNamesMap.set('Mo Tau', 'Mo');
@@ -106,7 +106,7 @@ function extractPageData() {
 
   let jobCustomer = 'Not found';
 
-  const techNamesList = document.querySelectorAll('.BodyText.cursor-pointer.appointment-card-technician-name__jmGHe.BodyText--small');
+  const techNamesList = document.querySelectorAll('.BodyText.cursor-pointer.appointment-card-technician-name__w26bz.BodyText--small');
   const techNames = extractSheetsFriendlyTechNames(techNamesList);
   
   const billToHeader = Array.from(document.querySelectorAll('td, th, div, span')).find(el => el.textContent.trim() === 'JOB CUSTOMER');
