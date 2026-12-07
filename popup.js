@@ -102,11 +102,16 @@ function extractPageData() {
   const generalJobMatch = pageText.match(/#?(\d{8})/);
   const jobNumber = invoiceHeaderMatch ? invoiceHeaderMatch[1] : (generalJobMatch ? generalJobMatch[1] : 'Not found');
 
+  let appointmentCards = document.querySelectorAll('.appointment-card-wrapper__AaTkK');
+  let mostRecentAppointmentCard = appointmentCards[appointmentCards.length - 1];
+  console.log(mostRecentAppointmentCard);
+  
+
   const date = new Date().toLocaleDateString();
 
   let jobCustomer = 'Not found';
 
-  const techNamesList = document.querySelectorAll('.BodyText.cursor-pointer.appointment-card-technician-name__w26bz.BodyText--small');
+  const techNamesList = mostRecentAppointmentCard.querySelectorAll('.BodyText.cursor-pointer.appointment-card-technician-name__w26bz.BodyText--small');
   const techNames = extractSheetsFriendlyTechNames(techNamesList);
   
   const billToHeader = Array.from(document.querySelectorAll('td, th, div, span')).find(el => el.textContent.trim() === 'JOB CUSTOMER');
