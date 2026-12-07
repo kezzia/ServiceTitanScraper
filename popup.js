@@ -96,6 +96,12 @@ function extractPageData() {
     return techNames.toString();
   }
 
+  // Gets the appointment date of a given appointmentCard
+  function getDate(appointmentCard) {
+    let rawDate = appointmentCard.querySelector('.BodyText.nowrap__C_0Fh.BodyText--small').innerText;
+    return new Date(rawDate).toLocaleDateString();
+  }
+
   const pageText = document.body.innerText;
 
   const invoiceHeaderMatch = pageText.match(/Invoice\s*#\s*(\d{8})/i);
@@ -105,8 +111,8 @@ function extractPageData() {
   let appointmentCards = document.querySelectorAll('.appointment-card-wrapper__AaTkK');
   let mostRecentAppointmentCard = appointmentCards[appointmentCards.length - 1];
   
-  let rawDate = mostRecentAppointmentCard.querySelector('.BodyText.nowrap__C_0Fh.BodyText--small').innerText;
-  const date = new Date(rawDate).toLocaleDateString();
+  const date = getDate(mostRecentAppointmentCard);
+  // if date is in future from today get next most recent appointment card
 
   let jobCustomer = 'Not found';
 
