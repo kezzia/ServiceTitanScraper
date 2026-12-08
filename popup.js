@@ -135,23 +135,6 @@ function extractPageData() {
   }
 
 
-  // Billing Address
-  // P Sherman
-  // 42 Wallaby Way,
-  // Syndey
-
-  // Service Address
-  // S Holmes
-  // 221B Baker St,
-  // London
-
-  // ->
-
-  // P Sherman (S Holmes - 221B Baker St) 
-  // 42 Wallaby Way,
-  // Sydney
-
-
   /**
    * Returns the formatted address of the current job.
    * @returns {String} Service address.
