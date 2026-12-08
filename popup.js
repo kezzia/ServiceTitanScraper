@@ -153,11 +153,15 @@ function extractPageData() {
     return (serviceAddressName + '\n' + serviceAddress);
   }
 
+  function getJobNumber() {
+    const currentUrl = window.location.href;
+    let splitUrl = currentUrl.split('/');
+    return splitUrl[splitUrl.length - 1];
+  }
+
   const pageText = document.body.innerText;
 
-  const invoiceHeaderMatch = pageText.match(/Invoice\s*#\s*(\d{8})/i);
-  const generalJobMatch = pageText.match(/#?(\d{8})/);
-  const jobNumber = invoiceHeaderMatch ? invoiceHeaderMatch[1] : (generalJobMatch ? generalJobMatch[1] : 'Not found');
+  const jobNumber = getJobNumber();
 
   let appointmentCards = document.querySelectorAll('.appointment-card-wrapper__AaTkK');
   const mostRecentAppointmentCard = getMostRecentAppointmentCard(appointmentCards);
