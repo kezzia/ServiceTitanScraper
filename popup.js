@@ -128,11 +128,30 @@ function extractPageData() {
       mostRecentCardIndex--;
     }
     
-    // If we get here something has gone wrong. Return most recent card as a failsafe.
+    // If we get here all appointments are in the future.
+    // TODO: If all appointments are in the future return the one closest to today.
     let mostRecentAppointmentCard = appointmentCards[appointmentCards.length - 1];
     return mostRecentAppointmentCard;
   }
 
+  /**
+   * Returns the formatted service address of the current job.
+   * @returns {String} Service address.
+   */
+  function getAddress() {
+    // TODO: Combine billing and service addresses if they are different.
+    const serviceAddressName = document.querySelector('[href*="Customer"]').innerText.trim();
+    const billingAddressName = document.querySelector('[href*="Location"]').innerText.trim();
+
+    const addressElements = document.querySelectorAll('[href*="http://maps.google.com/"]');
+    let serviceAddress = addressElements[0].innerText.trim();
+    let billingAddress =  addressElements[1].innerText.trim();
+
+    console.log("Service Address:\n" + serviceAddressName + '\n' + serviceAddress);
+    console.log("Billing Address:\n" + billingAddressName + '\n' + billingAddress);
+
+    return (serviceAddressName + '\n' + serviceAddress);
+  }
 
   const pageText = document.body.innerText;
 
@@ -145,33 +164,10 @@ function extractPageData() {
   
   const date = getDate(mostRecentAppointmentCard);
 
-  let jobCustomer = 'Not found';
+  const jobCustomer = getAddress();
 
   const techNamesList = mostRecentAppointmentCard.querySelectorAll('.BodyText.cursor-pointer.appointment-card-technician-name__w26bz.BodyText--small');
   const techNames = extractSheetsFriendlyTechNames(techNamesList);
-  
-  const billToHeader = Array.from(document.querySelectorAll('td, th, div, span')).find(el => el.textContent.trim() === 'JOB CUSTOMER');
-  if (billToHeader) {
-    const parentContainer = billToHeader.closest('tr') || billToHeader.parentElement;
-    if (parentContainer) {
-      jobCustomer = parentContainer.innerText
-        .replace('JOB CUSTOMER', '')
-        .replace(/\$\d+\.\d{2}/g, '')
-        .trim();
-    }
-  }
-
-  if (!jobCustomer || jobCustomer === 'Not found') {
-    const customerEl = document.querySelector('[href*="Customer"]');
-    if (customerEl) {
-      jobCustomer = customerEl.innerText.trim();
-    }
-
-  const customerAddressEl = document.querySelector('[href*="http://maps.google.com/"]');
-    if (customerAddressEl) {
-      jobCustomer += "\n" + customerAddressEl.innerText.trim();
-    }
-  }
 
   return {
     date: date,
