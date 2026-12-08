@@ -134,8 +134,26 @@ function extractPageData() {
     return mostRecentAppointmentCard;
   }
 
+
+  // Billing Address
+  // P Sherman
+  // 42 Wallaby Way,
+  // Syndey
+
+  // Service Address
+  // S Holmes
+  // 221B Baker St,
+  // London
+
+  // ->
+
+  // P Sherman (S Holmes - 221B Baker St) 
+  // 42 Wallaby Way,
+  // Sydney
+
+
   /**
-   * Returns the formatted service address of the current job.
+   * Returns the formatted address of the current job.
    * @returns {String} Service address.
    */
   function getAddress() {
@@ -147,10 +165,17 @@ function extractPageData() {
     let serviceAddress = addressElements[0].innerText.trim();
     let billingAddress =  addressElements[1].innerText.trim();
 
-    console.log("Service Address:\n" + serviceAddressName + '\n' + serviceAddress);
-    console.log("Billing Address:\n" + billingAddressName + '\n' + billingAddress);
+    let addressLine1 = billingAddressName;
+    let addressLine2 = billingAddress;
 
-    return (serviceAddressName + '\n' + serviceAddress);
+    // Split on comma to remove the state and zipcode from the addresses.
+    serviceAddressPt1 = serviceAddress.split(',')[0];
+    billingAddressPt1 = billingAddress.split(',')[0];
+    if (serviceAddressPt1.toLowerCase() != billingAddressPt1.toLowerCase()) {
+      addressLine1 += ' (' + serviceAddressPt1 + ')';
+    }
+
+    return (addressLine1 + '\n' + addressLine2);
   }
 
   function getJobNumber() {
