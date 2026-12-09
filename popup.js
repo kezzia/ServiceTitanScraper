@@ -163,7 +163,7 @@ function extractPageData() {
 
   function getJobNumber() {
     const currentUrl = window.location.href;
-    let splitUrl = currentUrl.split('/');
+    let splitUrl = currentUrl.split('?')[0].split('/');
     return splitUrl[splitUrl.length - 1];
   }
 
