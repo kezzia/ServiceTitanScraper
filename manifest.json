@@ -9,7 +9,7 @@
     "scripting"
   ],
   "host_permissions": [
-  "https://go.servicetitan.com/*"
+    "https://go.servicetitan.com/#/Job/Index/*"
   ],
   "action": {
     "default_popup": "popup.html"
