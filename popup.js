@@ -171,14 +171,14 @@ function extractPageData() {
 
   const jobNumber = getJobNumber();
 
-  let appointmentCards = document.querySelectorAll('.appointment-card-wrapper__AaTkK');
+  let appointmentCards = document.querySelectorAll('[class^="appointment-card-wrapper__"]');
   const mostRecentAppointmentCard = getMostRecentAppointmentCard(appointmentCards);
   
   const date = getDate(mostRecentAppointmentCard).toLocaleDateString();
 
   const jobCustomer = getAddress();
 
-  const techNamesList = mostRecentAppointmentCard.querySelectorAll('.BodyText.cursor-pointer.appointment-card-technician-name__w26bz.BodyText--small');
+  const techNamesList = mostRecentAppointmentCard.querySelectorAll('[class*="appointment-card-technician-name__"]');
   const techNames = extractSheetsFriendlyTechNames(techNamesList);
 
   return {
