@@ -106,7 +106,7 @@ function extractPageData() {
    */
   function getDate(appointmentCard) {
     let rawDate = appointmentCard.querySelector('.BodyText.nowrap__C_0Fh.BodyText--small').innerText;
-    return new Date(rawDate).toLocaleDateString();
+    return new Date(rawDate);
   }
 
 
@@ -117,12 +117,12 @@ function extractPageData() {
    */
   function getMostRecentAppointmentCard(appointmentCardsList) {
     let mostRecentCardIndex = appointmentCardsList.length - 1;
-    let today = new Date().toLocaleDateString();
+    let today = new Date();
 
     while(mostRecentCardIndex >= 0) {
       let mostRecentAppointmentCard = appointmentCardsList[mostRecentCardIndex];
       let mostRecentAppointmentDate = getDate(mostRecentAppointmentCard);
-      if (mostRecentAppointmentDate <= today) {
+      if (mostRecentAppointmentDate.getTime() <= today.getTime()) {
         return mostRecentAppointmentCard;
       }
       mostRecentCardIndex--;
@@ -174,7 +174,7 @@ function extractPageData() {
   let appointmentCards = document.querySelectorAll('.appointment-card-wrapper__AaTkK');
   const mostRecentAppointmentCard = getMostRecentAppointmentCard(appointmentCards);
   
-  const date = getDate(mostRecentAppointmentCard);
+  const date = getDate(mostRecentAppointmentCard).toLocaleDateString();
 
   const jobCustomer = getAddress();
 
