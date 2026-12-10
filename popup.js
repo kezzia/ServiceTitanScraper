@@ -22,7 +22,7 @@ async function loadJobData() {
   // Execute script in the active tab to extract the data
   chrome.scripting.executeScript({
     target: { tabId: tab.id },
-    files: ['page-data-extractor.js']
+    files: ['tech-names.js', 'page-data-extractor.js']
   }, (injectionResults) => {
     if (injectionResults && injectionResults[0]) {
       const data = injectionResults[0].result;
