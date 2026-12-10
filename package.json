@@ -17,5 +17,11 @@
   "bugs": {
     "url": "https://github.com/kezzia/ServiceTitanScraper/issues"
   },
-  "homepage": "https://github.com/kezzia/ServiceTitanScraper#readme"
+  "homepage": "https://github.com/kezzia/ServiceTitanScraper#readme",
+  "devDependencies": {
+    "jest": "^30.4.2"
+  },
+  "allowScripts": {
+    "jest@30.5.2": true
+  }
 }
