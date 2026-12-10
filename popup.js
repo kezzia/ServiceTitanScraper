@@ -140,7 +140,6 @@ function extractPageData() {
    * @returns {String} Service address.
    */
   function getAddress() {
-    // TODO: Combine billing and service addresses if they are different.
     const serviceAddressName = document.querySelector('[href*="Customer"]').innerText.trim();
     const billingAddressName = document.querySelector('[href*="Location"]').innerText.trim();
 
@@ -152,8 +151,8 @@ function extractPageData() {
     let addressLine2 = billingAddress;
 
     // Split on comma to remove the state and zipcode from the addresses.
-    serviceAddressPt1 = serviceAddress.split(',')[0];
-    billingAddressPt1 = billingAddress.split(',')[0];
+    let serviceAddressPt1 = serviceAddress.split(',')[0];
+    let billingAddressPt1 = billingAddress.split(',')[0];
     if (serviceAddressPt1.toLowerCase() != billingAddressPt1.toLowerCase()) {
       addressLine1 += ' (' + serviceAddressPt1 + ')';
     }
