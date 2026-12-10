@@ -91,7 +91,7 @@ function extractPageData() {
       ['Mo Tau', 'Mo']
     ]);
 
-    if (techNames.length > 0) {
+    if (techNamesNodeList.length > 0) {
       techNamesNodeList.forEach((node) => {
         let name = node.innerText.trim();
         if (techNamesMap.has(name)) {
