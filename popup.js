@@ -78,6 +78,7 @@ async function loadJobData() {
 function extractPageData() {
   /**
    * Converts formal tech names used in ServiceTitan to format that can be pasted into Sheets.
+   * List will be empty if no tech is assigned.
    * @param {NodeList} techNamesNodeList - Unformatted names scraped from ServiceTitan.
    * @returns {String} Single string of all the names in the entry, comma separated.
    */
@@ -90,19 +91,21 @@ function extractPageData() {
       ['Mo Tau', 'Mo']
     ]);
 
-    techNamesNodeList.forEach((node) => {
-      let name = node.innerText.trim();
-      if (techNamesMap.has(name)) {
-        techNames.push(techNamesMap.get(name));
-      }
-    });
+    if (techNames.length > 0) {
+      techNamesNodeList.forEach((node) => {
+        let name = node.innerText.trim();
+        if (techNamesMap.has(name)) {
+          techNames.push(techNamesMap.get(name));
+        }
+      });
+    }
     return techNames.toString();
   }
 
   /**
    * Returns the date of any appointment card given.
    * @param {Node} appointmentCard - Any appointment card element.
-   * @returns {Date} Date of supplied appointmentCard in format MM/DD/YYYY.
+   * @returns {Date} Date of supplied appointmentCard.
    */
   function getDate(appointmentCard) {
     let rawDate = appointmentCard.querySelector('.BodyText.nowrap__C_0Fh.BodyText--small').innerText;
@@ -111,9 +114,10 @@ function extractPageData() {
 
 
   /**
-   * Returns the most recent appointment from a list of all a Job's appointments.
-   * @param {NodeList} appointmentCardsList - Full list of appointmentCards for this job
-   * @returns {Node} Appointment where date <= today
+   * Returns the most recent appointment from a list of all a Job's appointments. The appointment card container always has
+   * at least 1 child and appointment cards are always in chronological order.
+   * @param {NodeList} appointmentCardsList - Full list of appointmentCards for this job.
+   * @returns {Node} Latest appointment where date <= today.
    */
   function getMostRecentAppointmentCard(appointmentCardsList) {
     let mostRecentCardIndex = appointmentCardsList.length - 1;
