@@ -1,3 +1,11 @@
+var TECH_NAMES_MAP = new Map([
+  ['Bladmir Paniagua', 'Blad'],
+  ['Chris Bautista', 'Chris'],
+  ['Jonatan Bautista', 'Jon'],
+  ['Mo Tau', 'Mo']
+]);
+
+
 /**
  * Converts formal tech names used in ServiceTitan to format that can be pasted into Sheets.
  * List will be empty if no tech is assigned.
@@ -6,18 +14,11 @@
  */
 function extractSheetsFriendlyTechNames(techNamesNodeList) {
   let techNames = new Array();
-  const techNamesMap = new Map([
-    ['Bladmir Paniagua', 'Blad'],
-    ['Chris Bautista', 'Chris'],
-    ['Jonatan Bautista', 'Jon'],
-    ['Mo Tau', 'Mo']
-  ]);
-
   if (techNamesNodeList.length > 0) {
     techNamesNodeList.forEach((node) => {
       let name = node.innerText.trim();
-      if (techNamesMap.has(name)) {
-        techNames.push(techNamesMap.get(name));
+      if (TECH_NAMES_MAP.has(name)) {
+        techNames.push(TECH_NAMES_MAP.get(name));
       }
     });
   }
