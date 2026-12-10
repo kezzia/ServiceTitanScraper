@@ -1,0 +1,21 @@
+{
+  "name": "servicetitanscraper",
+  "version": "1.0.0",
+  "description": "A chrome extension that scrapes ServiceTitan invoice pages for for customer info\r and returns them as a copiable spreadsheet row.",
+  "main": "popup.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kezzia/ServiceTitanScraper.git"
+  },
+  "keywords": [],
+  "author": "kezzia",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/kezzia/ServiceTitanScraper/issues"
+  },
+  "homepage": "https://github.com/kezzia/ServiceTitanScraper#readme"
+}
