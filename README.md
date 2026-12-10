@@ -1,35 +1,7 @@
-A chrome extension that scrapes ServiceTitan invoice pages for for customer info
-and returns them as a copiable spreadsheet row.
+#ServiceTitan Scraper
 
-
-OVERVIEW
-The spreadsheet has the following columns:
-DATE - DateTime
-JOB NUMBER - String
-TECHNICIAN(S) - Arrayof String
-CUSTOMER - String
-JOB PICTURES - Boolean
-INVOICE DESCRIPTION - Boolean
-PRICE ON JOB - Boolean
-NO CHARGE - Boolean
-JOB COMPLETE - Boolean 
-INVOICE SENT TO CUSTOMER - Boolean
-CASH/CHECK PAYMENT - Boolean
-PAYMENT DELIVERED - Boolean 
-
-TODOS:
-1. Add name of assigned tech(s) to copy row.
-2. Date on job should be actual date job was performed not today's date.
-3. Extension icon should not appear on pages where it can't be used.
-4. If SERVICE LOCATION is different from BILL TO combine the two
-For example....
-+------------------+----------------+----------------------------+
-| SERVICE LOCATION | BILL TO        | RESULT                     |
-+------------------+----------------+----------------------------+
-| Sherlock Holmes  | P. Sherman     | P. Sherman (221B Baker St) |
-| 221B Baker St    | 42 Wallaby Way | 42 Wallaby Way             |
-| London           | Syndey         | Sydney                     |
-+------------------+----------------+----------------------------+
-
-STRETCH GOALS:
-1. Auto-populate Photos/Invoice Description fields.
+##Background
+At my job I am tasked to get details about appointments the plumbers go to and enter them into the company records in Google Sheets.
+It takes 5-10 minutes to find and copy all the correct information for each job, meaning that the data entry takes a while if it's a
+busy day. This project is a chrome extension that scrapes ServiceTitan invoice pages for the relevant info and then outputs a formatted
+row that can be pasted into the record. Several minutes of searching, copying and pasting is now condensed into two clicks!
