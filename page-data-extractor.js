@@ -58,7 +58,7 @@ function getMostRecentAppointmentCard(appointmentCardsList) {
   
   // If we get here all appointments are in the future.
   // TODO: If all appointments are in the future return the one closest to today.
-  let mostRecentAppointmentCard = appointmentCards[appointmentCards.length - 1];
+  let mostRecentAppointmentCard = appointmentCardsList[appointmentCardsList.length - 1];
   return mostRecentAppointmentCard;
 }
 
