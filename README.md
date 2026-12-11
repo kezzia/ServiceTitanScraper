@@ -22,6 +22,6 @@ and whether there is a price on the job would make good candidates for continuin
 
 ## Implementation
 
-Implementation of the project is simple. The copiable table row lives in popup.js and is displayed when the extension icon is clicked.
+Implementation of the project is simple. The copiable table row lives in popup.html and is displayed when the extension icon is clicked.
 On icon click the embedded JavaScript searches the DOM for the correct elements with `Document.querySelector()` and scrapes the innerText. It
 then transforms the scraped text into the correct format and supplies it to the widget. Easy as can be! 
