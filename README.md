@@ -68,17 +68,105 @@ Start: Dispatch Page is open
 14. Check inboxes we want the invoice sent to ***(+x clicks)***
 15. Click "Attach files" to attach images ***(+1 click)***
 16. Unselect any images that have "DNS" in the name for "Do Not Send" ***(+y clicks)***
-17. Click bookmark to go to Sheets again ***(+1 click)***
-18. Select correct option from "Job Pictures (Y/N)" ***(+2 clicks)***
-19. Select correct option from "Job Description (Y/N)" ***(+2 clicks)***
-20. Check the "Paid by Cash/Check" column, if applicable ***(+z clicks)***
-21. Return to Dispatch page ***(+a clicks)***
+17. Click "Send" to send invoice ***(+1 click)***
+18. Click bookmark to go to Sheets again ***(+1 click)***
+19. Select correct option from "Job Pictures (Y/N)" ***(+2 clicks)***
+20. Select correct option from "Job Description (Y/N)" ***(+2 clicks)***
+21. Select correct option from "Invoice Sent (Y/N)" ***(+2 clicks)***
+22. Check the "Paid by Cash/Check" column, if applicable ***(+z clicks)***
+23. Return to Dispatch page ***(+a clicks)***
 
 ```
-CURRENT CLICK BENCHMARK = 17 + x + y + z + a
+CURRENT CLICK BENCHMARK = 20 + x + y + z + a
 Where
 x = number of inboxes the invoice will be sent to
 y = number of images with DNS in the name
 z = boolean value of "Paid by Cash/Check" column
-a = boolean value of (N > 1)
+a = boolean value of (# Records Processed < N)
 ```
+
+### Ideas for Improvement
+#### 1st Optimization - Complete the entire record inside the extension
+Currently each entry involves going to Sheets twice (+2 clicks), manually confirming presence of
+images & description (+4 clicks), whether the customer paid cash/check (+1 click) whether the invoice was sent. Instead, we make the popup stay open until we manually close it and we can fill in the additional columns inside the widget and paste the entire record at once instead of going back and forth. The cash/check checkbox can be completely automated by the scraper.
+
+**For N jobs**
+1. Click on each job to open the side panel ***(+1 click)***
+2. Click 'Go to Job Record' to be taken to the Job Index page ***(+1 click)***
+3. Click the extension button to bring up the popup containing Date, JobNumber, Customer Address, and TechName plus empty columns for the Yes/No fields ***(+ 1 click)***
+4. Note whether there are photos (+0 clicks)
+* 4.1. Click the checkbox if yes ***(+i clicks)***
+5. Go to the invoice page ***(+1 click)***
+6. Note whether there is an invoice description ***(+0 clicks)***
+* 6.1. Click the checkbox if yes ***(+j clicks)***
+7. Note whether there is a Cash/Check Payment ***(+0 clicks)***
+* 6.1. Click the checkbox if yes ***(+z clicks)***
+8. Click "Email" Button to start sending invoice ***(+1 click)***
+9. Check inboxes we want the invoice sent to ***(+x clicks)***
+10. Click "Attach files" to attach images ***(+1 click)***
+11. Unselect any images that have "DNS" in the name for "Do Not Send" ***(+y clicks)***
+12. Click "Send" to send invoice ***(+1 click)***
+13. Fill "Invoice sent (Y/N)" field ***(+1 clicks)***
+14. Click the 'Copy' button in the popup to copy the Record ***(+1 click)***
+15. Close the popup ***(+1 click)***
+16. Click bookmark to go to Sheets ***(+1 click)***
+17. Paste record into cell ***(+2 clicks)***
+18. Return to Dispatch page ***(+a clicks)***
+    
+```
+# Of Clicks
+= 12 + x + y + z + a + (i = 1) + (j = 1)
+= 14 + x + y + z + a
+Where
+x = number of inboxes the invoice will be sent to
+y = number of images with DNS in the name
+a = boolean value of (# Records Processed < N)
+i = boolean value for whether there are images. in the optimistic scenario this is 1
+j = boolean value for whether there is a description. in the optimistic scenario this is 1
+
+Therefore
+Additional clicks saved per record from previous version = 6
+```
+
+#### 2nd Optimization - Autofill Obvious Fields
+Whether the techs uploaded images on the day of the job, whether the customer paid cash/check, and whether
+the invoice sent button was pressed, are things that are visible to the scraper. We can save a few
+clicks by automating these.
+
+**For N jobs**
+1. Click on each job to open the side panel ***(+1 click)***
+2. Click 'Go to Job Record' to be taken to the Job Index page ***(+1 click)***
+3. Click the extension button to bring up the popup containing Date, JobNumber, Customer Address, and TechName plus empty columns for the Yes/No fields ***(+ 1 click)***
+4. Autofill whether there are photos uploaded by techs the day of the job ***(+0 clicks)***
+5. Go to the invoice page ***(+1 click)***
+6. Note whether there is an invoice description ***(+0 clicks)***
+* 6.1. Click the checkbox if yes ***(+j clicks)***
+7. Autofill cash/check payment checkbox ***(+0 clicks)***
+8. Click "Email" Button to start sending invoice ***(+1 click)***
+9. Check inboxes we want the invoice sent to ***(+x clicks)***
+10. Click "Attach files" to attach images ***(+1 click)***
+11. Unselect any images that have "DNS" in the name for "Do Not Send" ***(+y clicks)***
+12. Click "Send" to send invoice ***(+1 click)***
+13. Autofill "Invoice sent (Y/N)" ***(+0 clicks)***
+14. Click the 'Copy' button in the popup to copy the Record ***(+1 click)***
+15. Close the popup ***(+1 click)***
+16. Click bookmark to go to Sheets ***(+1 click)***
+17. Paste record into cell ***(+2 clicks)***
+18. Return to Dispatch page ***(+a clicks)***
+    
+```
+# Of Clicks = 12 + x + y + a + (i = 1) + (j = 1) = 14 + x + y + a
+Where
+x = number of inboxes the invoice will be sent to
+y = number of images with DNS in the name
+a = boolean value of (# Records Processed < N)
+i = boolean value for whether there are images. in the optimistic scenario this is 1
+j = boolean value for whether there is a description. in the optimistic scenario this is 1
+# Additional clicks saved per record from previous version = 2 + z
+```
+
+### Other optimizations
+1. For each customer store the target email inboxes that were checked the last time and automatically check them every time (save x clicks in best case scenario)
+2. Automatically uncheck attachments with DNS in the name (save y clicks in best case scenario)
+
+
