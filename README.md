@@ -25,3 +25,24 @@ and whether there is a price on the job would make good candidates for continuin
 Implementation of the project is simple. The copiable table row lives in popup.html and is displayed when the extension icon is clicked.
 On icon click the embedded JavaScript searches the DOM for the correct elements with `Document.querySelector()` and scrapes the innerText. It
 then transforms the scraped text into the correct format and supplies it to the widget. Easy as can be! 
+
+## Going Forward
+
+As of 12/15/2026 we now have a good MVP. What used to take ~ 5 minutes per task now takes ~ 3 seconds. That's a 99% improvement in turnaround time! But we can improve this even further.
+
+Below is an example of the ServiceTitan Dispatch page where appointments live. 
+<img width="1873" height="539" alt="stdispatchpg" src="https://github.com/user-attachments/assets/56ed83ee-8378-4fb4-a8b1-cd94dcf52bea" />
+
+For the next version the goal is to get all the information into the spreadsheet in the minimum number of clicks/keystrokes, starting from the Dispatch Page.
+
+# Current CUJ
+1. Open Dispatch Page 
+For N jobs
+2. Click on each job to open the side panel (+ 1 click)
+3. Click 'Go to Job Record' to be taken to the job details page (+ 1 Click)
+4. Click the extension button to see the popup (+ 1 Click)
+5. Click the 'Copy' button to copy the Record (+1 Click)
+6. Go to Sheets (+1 Click - Optimistically)
+7. Click on the first available cell (+1 Click)
+8. Paste record into cell (+1 keystroke)
+9. Return to Dispatch page (+1 click - optimistically)
