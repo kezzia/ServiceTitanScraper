@@ -1,6 +1,11 @@
 # ServiceTitan Scraper
+***Last updated***: 12/16/2026
 
-## Background
+## Setup/Usage
+//TODO
+
+## Documentation
+### Background
 
 At my job I am tasked to get details about appointments the plumbers go to and enter them into the company records in Google Sheets.
 It takes 5-10 minutes to find and copy all the correct information for each job, meaning that the data entry takes a while if it's a
@@ -47,31 +52,33 @@ Below is an example of the ServiceTitan Dispatch page where appointments live, f
 Start: Dispatch Page is open 
 
 **For N jobs**
-1. Click on each job to open the side panel (+1 click)
-2. Click 'Go to Job Record' to be taken to the Job Index page (+1 click)
-3. Click the extension button to bring up the popup containing Date, JobNumber, Customer Address, and TechName (+ 1 click)
-4. Click the 'Copy' button in the popup to copy the Record (+1 click)
-5. Click on the bookmark to go to Sheets (+1 click)
-6. Click on the first available cell (+1 click)
-7. Paste record into cell (+2 clicks)
-8. Click the hyperlink in Sheets to return to the Job Index Page (+1 click)
-9. Note whether there are photos (+0 clicks)
-10. Go to invoice page (+1 click)
-11. Note whether there is an invoice description (+0 clicks)
-12. Note whether customer paid by check/cash (+0 clicks)
-13. Click "Email" Button to start sending invoice (+1 click)
-14. Check inboxes we want the invoice sent to (+x clicks)
-15. Click "Attach files" to attach images (+1 click)
-16. Unselect any images that have "DNS" in the name for "Do Not Send" (+y clicks)
-17. Click bookmark to go to Sheets again (+1 click)
-18. Select correct option from "Job Pictures (Y/N)" (+2 clicks)
-19. Select correct option from "Job Description (Y/N)" (+2 clicks)
-20. Check the "Paid by Cash/Check" column, if applicable (+z clicks)
-21. Return to Dispatch page (+a clicks)
+1. Click on each job to open the side panel ***(+1 click)***
+2. Click 'Go to Job Record' to be taken to the Job Index page ***(+1 click)***
+3. Click the extension button to bring up the popup containing Date, JobNumber, Customer Address, and TechName ***(+ 1 click)***
+4. Click the 'Copy' button in the popup to copy the Record ***(+1 click)***
+5. Click on the bookmark to go to Sheets ***(+1 click)***
+6. Click on the first available cell ***(+1 click)***
+7. Paste record into cell ***(+2 clicks)***
+8. Click the hyperlink in Sheets to return to the Job Index Page ***(+1 click)***
+9. Note whether there are photos ***(+0 clicks)***
+10. Go to invoice page ***(+1 click)***
+11. Note whether there is an invoice description ***(+0 clicks)***
+12. Note whether customer paid by check/cash ***(+0 clicks)***
+13. Click "Email" Button to start sending invoice ***(+1 click)***
+14. Check inboxes we want the invoice sent to ***(+x clicks)***
+15. Click "Attach files" to attach images ***(+1 click)***
+16. Unselect any images that have "DNS" in the name for "Do Not Send" ***(+y clicks)***
+17. Click bookmark to go to Sheets again ***(+1 click)***
+18. Select correct option from "Job Pictures (Y/N)" ***(+2 clicks)***
+19. Select correct option from "Job Description (Y/N)" ***(+2 clicks)***
+20. Check the "Paid by Cash/Check" column, if applicable ***(+z clicks)***
+21. Return to Dispatch page ***(+a clicks)***
 
+```
 CURRENT CLICK BENCHMARK = 17 + x + y + z + a
 Where
 x = number of inboxes the invoice will be sent to
 y = number of images with DNS in the name
 z = boolean value of "Paid by Cash/Check" column
 a = boolean value of (N > 1)
+```
