@@ -28,21 +28,50 @@ then transforms the scraped text into the correct format and supplies it to the 
 
 ## Going Forward
 
-As of 12/15/2026 we now have a good MVP. What used to take ~ 5 minutes per task now takes ~ 3 seconds. That's a 99% improvement in turnaround time! But we can improve this even further.
+As of 12/15/2026 we now have a good MVP. Copying the job number and customer address used to take ~3 minutes because of the fiddliness of
+selecting the correct text and pasting it into Sheets with proper formatting. After making this extension it now takes ~3 seconds which is
+a ~98% improvement in turnaround time! 
 
-Below is an example of the ServiceTitan Dispatch page where appointments live. 
+This can be improved even further though! The main goal of this project are now as follows:
+- Further reduce the number of clicks
+- Reduce number of records overlooked
+
+How can this be accomplished? Let's look at the entire Critical User Journey(CUJ). This represents the best case where zero mistakes are made
+on the part of myself or the plumbers and everything is done optimally (eg. using a browser bookmark to go to Sheets instead of searching the
+tabs) so the number of clicks is as low as possible.
+
+Below is an example of the ServiceTitan Dispatch page where appointments live, for reference. 
 <img width="1873" height="539" alt="stdispatchpg" src="https://github.com/user-attachments/assets/56ed83ee-8378-4fb4-a8b1-cd94dcf52bea" />
 
-For the next version the goal is to get all the information into the spreadsheet in the minimum number of clicks/keystrokes, starting from the Dispatch Page.
+### Current CUJ
+Start: Dispatch Page is open 
 
-# Current CUJ
-1. Open Dispatch Page 
-For N jobs
-2. Click on each job to open the side panel (+ 1 click)
-3. Click 'Go to Job Record' to be taken to the job details page (+ 1 Click)
-4. Click the extension button to see the popup (+ 1 Click)
-5. Click the 'Copy' button to copy the Record (+1 Click)
-6. Go to Sheets (+1 Click - Optimistically)
-7. Click on the first available cell (+1 Click)
-8. Paste record into cell (+1 keystroke)
-9. Return to Dispatch page (+1 click - optimistically)
+**For N jobs**
+1. Click on each job to open the side panel (+1 click)
+2. Click 'Go to Job Record' to be taken to the Job Index page (+1 click)
+3. Click the extension button to bring up the popup containing Date, JobNumber, Customer Address, and TechName (+ 1 click)
+4. Click the 'Copy' button in the popup to copy the Record (+1 click)
+5. Click on the bookmark to go to Sheets (+1 click)
+6. Click on the first available cell (+1 click)
+7. Paste record into cell (+2 clicks)
+8. Click the hyperlink in Sheets to return to the Job Index Page (+1 click)
+9. Note whether there are photos (+0 clicks)
+10. Go to invoice page (+1 click)
+11. Note whether there is an invoice description (+0 clicks)
+12. Note whether customer paid by check/cash (+0 clicks)
+13. Click "Email" Button to start sending invoice (+1 click)
+14. Check inboxes we want the invoice sent to (+x clicks)
+15. Click "Attach files" to attach images (+1 click)
+16. Unselect any images that have "DNS" in the name for "Do Not Send" (+y clicks)
+17. Click bookmark to go to Sheets again (+1 click)
+18. Select correct option from "Job Pictures (Y/N)" (+2 clicks)
+19. Select correct option from "Job Description (Y/N)" (+2 clicks)
+20. Check the "Paid by Cash/Check" column, if applicable (+z clicks)
+21. Return to Dispatch page (+a clicks)
+
+CURRENT CLICK BENCHMARK = 17 + x + y + z + a
+Where
+x = number of inboxes the invoice will be sent to
+y = number of images with DNS in the name
+z = boolean value of "Paid by Cash/Check" column
+a = boolean value of (N > 1)
