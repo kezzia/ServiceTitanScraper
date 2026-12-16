@@ -199,6 +199,9 @@ records into sheets at once.
 2. Automatically uncheck attachments with DNS in the name (save y clicks in best case scenario)
 3. Automatically open the popup on valid pages (save 2 clicks per record)
 
+### Bottom Line
+All these optimizations reduce the repeatable actions that must be performed from 20+ clicks to 9+ clicks, meaning the turnaround time will be 50% less than the MVP.
+
 ## Development
 As the extension scales to persist records across pages and dynamically render table rows, the codebase is getting complex enough to require automated testing.
 I'll be using Jest for my automated testing framework. Going forward I'll be upgrading to React for dynamically rendering table rows in the popup frontend and using Vite to wrap it all
