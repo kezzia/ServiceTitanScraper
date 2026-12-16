@@ -155,18 +155,51 @@ clicks by automating these.
 18. Return to Dispatch page ***(+a clicks)***
     
 ```
-# Of Clicks = 12 + x + y + a + (i = 1) + (j = 1) = 14 + x + y + a
+No. Of Clicks = 12 + x + y + a + (j = 1) = 13 + x + y + a
 Where
 x = number of inboxes the invoice will be sent to
 y = number of images with DNS in the name
 a = boolean value of (# Records Processed < N)
-i = boolean value for whether there are images. in the optimistic scenario this is 1
 j = boolean value for whether there is a description. in the optimistic scenario this is 1
 # Additional clicks saved per record from previous version = 2 + z
 ```
 
+### 3rd Optimization - Bundle Records for a Single Copy
+Instead of going to the record, copying it and then pasting it N times, we can instead go to each record,
+***add it to a version of the popup with multiple table rows*** that persists between pages and paste all
+records into sheets at once.
+
+**For N jobs**
+1. Click on each job to open the side panel ***(+1 click)***
+2. Click 'Go to Job Record' to be taken to the Job Index page ***(+1 click)***
+3. Click the extension button to bring up the popup. At the bottom there is the active record containing Date, JobNumber, Customer Address, and TechName plus empty columns for the Yes/No fields ***(+ 1 click)***
+4. Autofill whether there are photos uploaded by techs the day of the job ***(+0 clicks)***
+5. Go to the invoice page ***(+1 click)***
+6. Note whether there is an invoice description ***(+0 clicks)***
+* 6.1. Click the checkbox if yes ***(+j clicks)***
+7. Autofill cash/check payment checkbox ***(+0 clicks)***
+8. Click "Email" Button to start sending invoice ***(+1 click)***
+9. Check inboxes we want the invoice sent to ***(+x clicks)***
+10. Click "Attach files" to attach images ***(+1 click)***
+11. Unselect any images that have "DNS" in the name for "Do Not Send" ***(+y clicks)***
+12. Click "Send" to send invoice ***(+1 click)***
+13. Autofill "Invoice sent (Y/N)" ***(+0 clicks)***
+14. Click 'Add' to add the 'active' record to the list ***(+1 click)***
+15. Return to Dispatch page ***(+a clicks)***
+
+```
+# of Clicks
+= 8 + x + y + a + (j = 1)
+= 9 + x + y + a
+# Additional clicks saved per record from previous version = 3
+
+```
 ### Other optimizations
 1. For each customer store the target email inboxes that were checked the last time and automatically check them every time (save x clicks in best case scenario)
 2. Automatically uncheck attachments with DNS in the name (save y clicks in best case scenario)
+3. Automatically open the popup on valid pages (save 2 clicks per record)
 
-
+## Development
+As the extension scales to persist records across pages and dynamically render table rows, the codebase is getting complex enough to require automated testing.
+I'll be using Jest for my automated testing framework. Going forward I'll be upgrading to React for dynamically rendering table rows in the popup frontend and using Vite to wrap it all
+up into a neat Chrome extension. Can I finish it all while I still have access to ServiceTitan? Here's hoping.
