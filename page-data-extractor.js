@@ -114,4 +114,13 @@ function extractPageData() {
   };
 }
 
-extractPageData();
+
+(() => {
+  if (document.readyState === 'loading') {
+    return new Promise((resolve) => {
+      document.addEventListener(
+        'DOMContentLoaded', () => resolve(extractPageData()), { once: true });
+    });
+  }
+  return extractPageData();
+})();
