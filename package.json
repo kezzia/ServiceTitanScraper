@@ -4,7 +4,9 @@
   "description": "A chrome extension that scrapes ServiceTitan invoice pages for for customer info\r and returns them as a copiable spreadsheet row.",
   "main": "popup.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "vite",
+    "build": "vite build && vite build --config vite.extractor.config.js",
+    "test": "jest"
   },
   "repository": {
     "type": "git",
@@ -13,15 +15,17 @@
   "keywords": [],
   "author": "kezzia",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/kezzia/ServiceTitanScraper/issues"
   },
   "homepage": "https://github.com/kezzia/ServiceTitanScraper#readme",
   "devDependencies": {
-    "jest": "^30.4.2"
+    "jest": "^30.4.2",
+    "vite": "^8.4.4"
   },
   "allowScripts": {
-    "jest@30.5.2": true
+    "jest@30.5.2": true,
+    "vite@8.4.4": true
   }
 }
