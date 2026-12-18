@@ -4,17 +4,20 @@ body {
   padding: 12px;
   margin: 0;
 }
+
 .header-container {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 8px;
 }
+
 h3 {
   font-size: 14px;
   margin: 0;
   color: #333;
 }
+
 #reload-btn {
   background: none;
   border: none;
@@ -24,32 +27,39 @@ h3 {
   border-radius: 4px;
   color: #666;
 }
+
 #reload-btn:hover {
   background-color: #f0f0f0;
   color: #007bff;
 }
+
 table {
   width: 100%;
   border-collapse: collapse;
   background: #fff;
   font-size: 12px;
 }
+
 th, td {
   border: 1px solid #ddd;
   padding: 8px;
   vertical-align: middle;
 }
+
 th {
   background-color: #f4f4f4;
   color: #333;
   text-align: left;
 }
+
 td.content-cell {
   white-space: pre-wrap;
 }
+
 td.action-cell {
   text-align: center;
 }
+
 button.action-button {
   background-color: #007bff;
   color: white;
@@ -60,6 +70,15 @@ button.action-button {
   cursor: pointer;
   transition: background 0.2s;
 }
+
 button.action-button:hover {
   background-color: #0056b3;
+}
+
+button.action-button.copied {
+  background-color: #28a745 ;
+}
+
+button.action-button.copied:hover {
+  background-color: #218838; 
 }

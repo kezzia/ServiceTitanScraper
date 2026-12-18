@@ -111,7 +111,7 @@ function extractPageData() {
   return {
     date: date,
     jobNumber: jobNumber,
-    techName: techNames,
+    techNames: techNames,
     jobCustomer: jobCustomer
   };
 }
