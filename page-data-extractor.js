@@ -1,3 +1,5 @@
+import { TECH_NAMES_MAP } from './tech-names.js';
+
 /**
  * Converts formal tech names used in ServiceTitan to format that can be pasted into Sheets.
  * List will be empty if no tech is assigned.
@@ -109,13 +111,12 @@ function extractPageData() {
   return {
     date: date,
     jobNumber: jobNumber,
-    techName: techNames,
+    techNames: techNames,
     jobCustomer: jobCustomer
   };
 }
 
-
-(() => {
+function waitOnPageLoad() {
   if (document.readyState === 'loading') {
     return new Promise((resolve) => {
       document.addEventListener(
@@ -123,4 +124,6 @@ function extractPageData() {
     });
   }
   return extractPageData();
-})();
+}
+
+export { extractPageData, waitOnPageLoad };
