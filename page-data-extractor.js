@@ -82,6 +82,7 @@ function getAddress() {
   return (addressLine1 + '\n' + addressLine2);
 }
 
+
 /**
  * Scrape job number from URL
  * @returns {String}
@@ -124,6 +125,18 @@ function waitOnPageLoad() {
     });
   }
   return extractPageData();
+}
+
+
+/**
+ * Creates test data
+ * @returns {Object}
+ */
+export function extractJobData(doc = document) {
+  const jobNumber = doc.querySelector("[data-testid='job-number']")?.textContent?.trim() ?? "";
+  const customerAddress = doc.querySelector("[data-testid='customer-address']")?.textContent?.trim() ?? "";
+  const techName = doc.querySelector("[data-testid='tech-name']")?.textContent?.trim() ?? "";
+  return { jobNumber, customerAddress, techName };
 }
 
 export { extractPageData, waitOnPageLoad };
