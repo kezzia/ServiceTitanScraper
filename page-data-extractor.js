@@ -133,10 +133,11 @@ function waitOnPageLoad() {
  * @returns {Object}
  */
 export function extractJobData(doc = document) {
+  const date = doc.querySelector("[data-testid='date']")?.textContent?.trim() ?? "";
   const jobNumber = doc.querySelector("[data-testid='job-number']")?.textContent?.trim() ?? "";
   const customerAddress = doc.querySelector("[data-testid='customer-address']")?.textContent?.trim() ?? "";
   const techName = doc.querySelector("[data-testid='tech-name']")?.textContent?.trim() ?? "";
-  return { jobNumber, customerAddress, techName };
+  return { date, jobNumber, customerAddress, techName };
 }
 
 export { extractPageData, waitOnPageLoad };
