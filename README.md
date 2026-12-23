@@ -1,5 +1,5 @@
 # ServiceTitan Scraper
-***Last updated***: 12/16/2026
+***Last updated***: 12/23/2026
 
 ## Setup/Usage
 ### Installing & Building
@@ -26,7 +26,7 @@ export { TECH_NAMES_MAP };
 
 #### Build the extension bundles
 ```
-$    vite build && vite build --config vite.extractor.config.js
+$    npm run build
 ```
 
 #### Load unpacked extension in Chrome
