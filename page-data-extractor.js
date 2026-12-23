@@ -1,4 +1,4 @@
-import { TECH_NAMES_MAP } from './tech-names.js';
+import { TECH_NAMES_MAP } from "./tech-names.js";
 
 /**
  * Converts formal tech names used in ServiceTitan to format that can be pasted into Sheets.
@@ -25,7 +25,7 @@ function extractSheetsFriendlyTechNames(techNamesNodeList) {
  * @returns {Date} Date of supplied appointmentCard.
  */
 function getDate(appointmentCard) {
-  let rawDate = appointmentCard.querySelector('.BodyText.nowrap__C_0Fh.BodyText--small').innerText;
+  let rawDate = appointmentCard.querySelector(".BodyText.nowrap__C_0Fh.BodyText--small").innerText;
   return new Date(rawDate);
 }
 
@@ -62,10 +62,10 @@ function getMostRecentAppointmentCard(appointmentCardsList) {
  * @returns {String} Service address.
  */
 function getAddress() {
-  const serviceAddressName = document.querySelector('[href*="Customer"]').innerText.trim();
-  const billingAddressName = document.querySelector('[href*="Location"]').innerText.trim();
+  const serviceAddressName = document.querySelector("[href*='Customer']").innerText.trim();
+  const billingAddressName = document.querySelector("[href*='Location']").innerText.trim();
 
-  const addressElements = document.querySelectorAll('[href*="http://maps.google.com/"]');
+  const addressElements = document.querySelectorAll("[href*='http://maps.google.com/']");
   let serviceAddress = addressElements[0].innerText.trim();
   let billingAddress =  addressElements[1].innerText.trim();
 
@@ -73,13 +73,13 @@ function getAddress() {
   let addressLine2 = billingAddress;
 
   // Split on comma to remove the state and zipcode from the addresses.
-  let serviceAddressPt1 = serviceAddress.split(',')[0];
-  let billingAddressPt1 = billingAddress.split(',')[0];
+  let serviceAddressPt1 = serviceAddress.split(",")[0];
+  let billingAddressPt1 = billingAddress.split(",")[0];
   if (serviceAddressPt1.toLowerCase() != billingAddressPt1.toLowerCase()) {
-    addressLine1 += ' (' + serviceAddressPt1 + ')';
+    addressLine1 += " (" + serviceAddressPt1 + ")";
   }
 
-  return (addressLine1 + '\n' + addressLine2);
+  return (addressLine1 + "\n" + addressLine2);
 }
 
 
@@ -89,7 +89,7 @@ function getAddress() {
  */
 function getJobNumber() {
   const currentUrl = window.location.href;
-  let splitUrl = currentUrl.split('?')[0].split('/');
+  let splitUrl = currentUrl.split("?")[0].split("/");
   return splitUrl[splitUrl.length - 1];
 }
 
@@ -99,14 +99,14 @@ function extractPageData() {
 
   const jobNumber = getJobNumber();
 
-  let appointmentCards = document.querySelectorAll('[class^="appointment-card-wrapper__"]');
+  let appointmentCards = document.querySelectorAll("[class^='appointment-card-wrapper__']");
   const mostRecentAppointmentCard = getMostRecentAppointmentCard(appointmentCards);
   
   const date = getDate(mostRecentAppointmentCard).toLocaleDateString();
 
   const jobCustomer = getAddress();
 
-  const techNamesList = mostRecentAppointmentCard.querySelectorAll('[class*="appointment-card-technician-name__"]');
+  const techNamesList = mostRecentAppointmentCard.querySelectorAll("[class*='appointment-card-technician-name__']");
   const techNames = extractSheetsFriendlyTechNames(techNamesList);
 
   return {
@@ -118,10 +118,10 @@ function extractPageData() {
 }
 
 function waitOnPageLoad() {
-  if (document.readyState === 'loading') {
+  if (document.readyState === "loading") {
     return new Promise((resolve) => {
       document.addEventListener(
-        'DOMContentLoaded', () => resolve(extractPageData()), { once: true });
+        "DOMContentLoaded", () => resolve(extractPageData()), { once: true });
     });
   }
   return extractPageData();
