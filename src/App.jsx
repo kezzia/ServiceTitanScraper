@@ -1,20 +1,20 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from "react";
 export default function App() {
 	const [data, setData] = useState({
-		date: 'Loading...',
-		jobNumber: 'Loading...',
-		techNames: 'Loading...',
-		jobCustomer: 'Loading...',
+		date: "Loading...",
+		jobNumber: "Loading...",
+		techNames: "Loading...",
+		jobCustomer: "Loading...",
 	});
 
 	const [copied, setCopied] = useState(false);
 
 	const loadJobData = useCallback(async () => {
 		setData({
-			date: 'Loading...',
-			jobNumber: 'Loading...',
-			techNames: 'Loading...',
-			jobCustomer: 'Loading...',
+			date: "Loading...",
+			jobNumber: "Loading...",
+			techNames: "Loading...",
+			jobCustomer: "Loading...",
 		});
 
 
@@ -24,23 +24,23 @@ export default function App() {
 		chrome.scripting.executeScript(
 			{
 				target: {tabId: tab.id},
-				files: ['page-data-extractor.js'],
+				files: ["page-data-extractor.js"],
 			},
 			(injectionResults) => {
 				const result = injectionResults?.[0]?.result;
 				if (result) {
 					setData({
-						date: result.date || 'Not found',
-						jobNumber: result.jobNumber || 'Not found',
-						techNames: result.techNames || 'Not found',
-						jobCustomer: result.jobCustomer || 'Not found',
+						date: result.date || "Not found",
+						jobNumber: result.jobNumber || "Not found",
+						techNames: result.techNames || "Not found",
+						jobCustomer: result.jobCustomer || "Not found",
 					}); 
 				} else {
 					setData({
-						date: 'Error',
-						jobNumber: 'Error',
-						techNames: 'Error',
-						jobCustomer: 'Error',
+						date: "Error",
+						jobNumber: "Error",
+						techNames: "Error",
+						jobCustomer: "Error",
 					});
 				}
 			}
@@ -53,11 +53,11 @@ export default function App() {
 
 	const handleCopyRow = () => {
 	    const jobNumLink =
-	      '=HYPERLINK(CONCATENATE("https://go.servicetitan.com/#/Job/Index/",' +
+	      "=HYPERLINK(CONCATENATE('https://go.servicetitan.com/#/Job/Index/'," +
 	      data.jobNumber +
-	      '),' +
+	      ")," +
 	      data.jobNumber +
-	      ')';
+	      ")";
 
 	    const rowText = `${data.date}\t${jobNumLink}\t${data.techNames}\t"${data.jobCustomer}"`;
 
@@ -93,10 +93,10 @@ export default function App() {
 		        <td className="content-cell" id="job-customer">{data.jobCustomer}</td>
 		        <td className="action-cell">
 		          <button 
-		          	className={`action-button ${copied ? 'copied' : ''}`}
+		          	className={`action-button ${copied ? "copied" : ""}`}
 		          	onClick={handleCopyRow}>
 		          	{/*dont let css live in here. apply the style and let the css file sort it out*/}
-		          	{copied ? 'Copied!' : 'Copy Row'}
+		          	{copied ? "Copied!" : "Copy Row"}
 		          </button>
 		        </td>
 		      </tr>
