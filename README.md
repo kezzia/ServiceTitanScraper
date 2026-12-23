@@ -2,7 +2,48 @@
 ***Last updated***: 12/16/2026
 
 ## Setup/Usage
-//TODO
+### Installing & Building
+#### Clone the repo and install dependencies
+This project requires Node.js to be installed. Run the following in your bash environment:
+```
+$    git clone https://github.com/kezzia/ServiceTitanScraper.git
+$    cd ServiceTitanScraper
+$    npm install
+```
+
+### Create a Tech Names Map
+Create a file called `tech-names.js` in the same folder as `package.json` with the following format
+```
+var TECH_NAMES_MAP = new Map([
+  ['NameInServiceTitanA', 'NameInSpreadsheetA'],
+  ['NameInServiceTitanB', 'NameInSpreadsheetB'],
+  ...
+  ['NameInServiceTitanN', 'NameInSpreadsheetN']
+]);
+
+export { TECH_NAMES_MAP };
+```
+
+#### Build the extension bundles
+```
+$    vite build && vite build --config vite.extractor.config.js
+```
+
+#### Load unpacked extension in Chrome
+Open chrome://extensions in Google Chrome and enable Developer Mode.
+Click load unpacked and select the `dist/` folder.
+
+### Usage
+1. If you have access to ServiceTitan, go to a `https://go.servicetitan.com/#/Job/Index/*` page and click on the extension icon to open the popup UI
+2. Click **Copy** to copy the row and then paste it directly into the target cells in Sheets
+3. If you don't have access to ServiceTitan a simple webpage you can test on is in the pipeline.
+   
+### Testing
+You can run tests to verify data extraction behavior by running the following in your bash environment:
+```
+$    NODE_OPTIONS=--experimental-vm-modules npx jest
+```
+
 
 ## Documentation
 ### Background
